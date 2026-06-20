@@ -24,3 +24,75 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes float {
+  0% {
+    transform: translate3d(var(--particle-x), calc(var(--particle-y) + 20px), 0) scale(0.8);
+  }
+
+  50% {
+    transform: translate3d(calc(var(--particle-x) + 8px), calc(var(--particle-y) - 70px), 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(calc(var(--particle-x) - 6px), calc(var(--particle-y) - 150px), 0) scale(0.72);
+  }
+}
+
+@keyframes fog-drift {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+@keyframes mystery-pulse {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+
+  50% {
+    opacity: 0.58;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+html,
+body {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.scene-one-fog {
+  background:
+    radial-gradient(circle at 18% 74%, rgba(255, 204, 104, 0.09), transparent 22%),
+    radial-gradient(circle at 72% 22%, rgba(255, 237, 167, 0.07), transparent 18%),
+    linear-gradient(90deg, rgba(255, 185, 73, 0.06), transparent 34%, rgba(255, 216, 119, 0.05));
+  filter: blur(12px);
+  animation: fog-drift 12s ease-in-out infinite alternate;
+}
+
+.scene-one-light {
+  background:
+    linear-gradient(104deg, transparent 10%, rgba(255, 226, 158, 0.08) 42%, transparent 58%),
+    linear-gradient(118deg, transparent 34%, rgba(255, 170, 59, 0.05) 52%, transparent 68%);
+  mix-blend-mode: screen;
+}
+
+.scene-one-mystery {
+  animation: mystery-pulse 4.6s ease-in-out infinite;
+}
+
+.scene-particle {
+  animation-delay: var(--particle-delay);
+  animation-duration: var(--particle-duration);
+  animation-iteration-count: infinite;
+  animation-name: float;
+  animation-timing-function: linear;
+  will-change: transform;
+}
